@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulces Sueños - Tu Tienda de Postres</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="img/logop.ico"> </head>
+<body>
+<div id="cart-panel" class="cart-panel">
+    <div class="cart-header">
+        <h3>Tu Pedido 🥐</h3>
+        <button onclick="toggleCart()" class="close-btn">&times;</button>
+    </div>
+    <div id="cart-items" class="cart-items-container">
+        </div>
+    <div class="cart-footer">
+        <div class="total-box">
+            <span>Total:</span>
+            <span id="cart-total">$0.00</span>
+        </div>
+        <button class="btn-whatsapp-send" onclick="sendToWhatsApp()">
+            Pedir por WhatsApp 📱
+        </button>
+    </div>
+</div>
+
+<div class="cart-float-btn" onclick="toggleCart()">
+    🛒 <span id="cart-badge">0</span>
+</div>
+    <header class="cloud-bg">
+        <nav class="navbar">
+<div class="logo">
+    <img src="img/logon.png" alt="Logo Dulces Sueños" class="navbar-logo">
+</div>            <ul class="nav-links">
+                <li><a href="">Inicio</a></li>
+                <li><a href="#about">Nosotros</a></li>
+                <li><a href="#products">Postres</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+        
+
+        <div class="hero-section" id="hero">
+            <div class="hero-content">
+                <h1>Sabores que te hacen volar</h1>
+                <p>Experimenta la magia de nuestros postres artesanales, hechos con amor y los mejores ingredientes.</p>
+                <a href="#products" class="btn-primary">Ver Nuestros Postres</a>
+            </div>
+            <div class="hero-image">
+                <img src="img/PATELF.png"Delicioso postre flotando">
+            </div>
+        </div>
+    </header>
+
+    <div class="wave-separator">
+        <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 50C240 10 480 10 720 50C960 90 1200 90 1440 50V100H0V50Z" fill="#FFF5E6"/>
+        </svg>
+    </div>
+
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2>Nuestra Historia Dulce</h2>
+                <p>En Dulces Sueños, cada postre es una obra de arte. Nos dedicamos a crear momentos inolvidables a través de sabores únicos y texturas que deleitan el paladar. Desde nuestra pequeña cocina, soñamos con llevar alegría a cada hogar.</p>
+                <p>Usamos ingredientes frescos y de la más alta calidad, combinando recetas tradicionales con un toque moderno y creativo. ¡Déjate llevar por la magia de nuestros dulces!</p>
+            </div>
+            <div class="about-image">
+                <img src="images/about-dessert.png" alt="Chefs preparando postres">
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2>Nuestros Postres Estrella</h2>
+            <div class="product-grid">
+    <div class="product-card">
+        <div class="product-image-wrapper">
+             <img src="images/cupcake.png" alt="Cupcake de Vainilla">
+        </div>
+        <h3>Cupcake de Vainilla</h3>
+        <p>Suave bizcocho de vainilla con crema de mantequilla y chispas.</p>
+        <span class="price">$3.50</span>
+        <button class="btn-secondary" onclick="addToCart('Cupcake de Vainilla', 3.50)">Añadir al Carrito</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image-wrapper">
+             <img src="images/macaron.png" alt="Macarons Surtidos">
+        </div>
+        <h3>Macarons Surtidos</h3>
+        <p>Delicados y crujientes macarons con rellenos variados.</p>
+        <span class="price">$2.00 c/u</span>
+        <button class="btn-secondary" onclick="addToCart('Macarons Surtidos', 2.00)">Añadir al Carrito</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image-wrapper">
+             <img src="images/cheesecake.png" alt="Cheesecake de Frutos Rojos">
+        </div>
+        <h3>Cheesecake</h3>
+        <p>Cremoso cheesecake con base de galleta y cubierta de frutas rojas.</p>
+        <span class="price">$6.00</span>
+        <button class="btn-secondary" onclick="addToCart('Cheesecake', 6.00)">Añadir al Carrito</button>
+    </div>
+
+    <div class="product-card">
+        <div class="product-image-wrapper">
+             <img src="images/donut.png" alt="Donut Glaseado">
+        </div>
+        <h3>Donut Glaseado</h3>
+        <p>Clásico donut esponjoso cubierto con un dulce glaseado.</p>
+        <span class="price">$2.50</span>
+        <button class="btn-secondary" onclick="addToCart('Donut Glaseado', 2.50)">Añadir al Carrito</button>
+    </div>
+</div>
+    </section>
+
+    <section class="contact-section cloud-bg-2" id="contact">
+        <div class="container">
+            <h2>¡Contáctanos!</h2>
+            <p>¿Tienes alguna pregunta o quieres hacer un pedido especial? ¡Estamos aquí para ayudarte!</p>
+            <form class="contact-form">
+                <input type="text" placeholder="Tu Nombre" required>
+                <input type="email" placeholder="Tu Correo Electrónico" required>
+                <textarea placeholder="Tu Mensaje" rows="6"></textarea>
+                <button type="submit" class="btn-primary">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Dulces Sueños. Todos los derechos reservados.</p>
+        <div class="social-links">
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Twitter">TW</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
